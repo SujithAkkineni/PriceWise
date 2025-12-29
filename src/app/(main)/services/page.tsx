@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import {
   Card,
@@ -9,6 +11,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { services, type Service } from '@/lib/data';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ServicesPage() {
   return (
@@ -31,6 +34,7 @@ export default function ServicesPage() {
 }
 
 function ServiceCard({ service }: { service: Service }) {
+  const { toast } = useToast();
   const bestPrice = Math.min(...service.prices.map((p) => p.price));
 
   return (
@@ -82,7 +86,15 @@ function ServiceCard({ service }: { service: Service }) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full bg-primary hover:bg-primary/90">Get a Quote</Button>
+        <Button 
+          className="w-full bg-primary hover:bg-primary/90"
+          onClick={() => {
+            toast({
+              title: "Getting Quote",
+              description: `Requesting a quote for ${service.name}.`,
+            });
+          }}
+        >Get a Quote</Button>
       </CardFooter>
     </Card>
   );

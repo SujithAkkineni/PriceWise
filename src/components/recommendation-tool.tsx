@@ -20,8 +20,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { getRecommendations } from '@/app/actions';
-import { Loader2, Sparkles } from 'lucide-radix';
+import { Loader2, Sparkles } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 const initialState = {
   recommendations: [],
@@ -49,6 +50,7 @@ function SubmitButton() {
 
 export function RecommendationTool() {
   const [state, formAction] = useFormState(getRecommendations, initialState as any);
+  const { toast } = useToast();
 
   return (
     <div className="grid gap-8 md:grid-cols-3">
@@ -140,7 +142,12 @@ export function RecommendationTool() {
                     </CardContent>
                     <CardFooter className="flex justify-between items-center">
                         <p className="text-xl font-bold">${rec.price.toFixed(2)}</p>
-                        <Button>View Deal</Button>
+                        <Button onClick={() => {
+                          toast({
+                            title: "Deal Selected!",
+                            description: `You're viewing the deal for ${rec.title}.`,
+                          });
+                        }}>View Deal</Button>
                     </CardFooter>
                     </Card>
                 ))}

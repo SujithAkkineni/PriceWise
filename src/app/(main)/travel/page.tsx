@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import {
   Tabs,
@@ -27,6 +29,7 @@ import {
 } from '@/lib/data';
 import { Plane, TrainFront, Bus as BusIcon, ArrowRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function TravelPage() {
   return (
@@ -115,6 +118,7 @@ function TravelSearch({
 }
 
 function FlightResults() {
+  const { toast } = useToast();
   return (
     <Table>
       <TableHeader>
@@ -135,7 +139,14 @@ function FlightResults() {
             </TableCell>
             <TableCell>{flight.duration}</TableCell>
             <TableCell className="text-right font-semibold">${flight.price.toFixed(2)}</TableCell>
-            <TableCell className="text-right"><Button size="sm">Book</Button></TableCell>
+            <TableCell className="text-right">
+              <Button size="sm" onClick={() => {
+                toast({
+                  title: "Booking Flight",
+                  description: `Booking flight with ${flight.airline}.`,
+                });
+              }}>Book</Button>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -144,6 +155,7 @@ function FlightResults() {
 }
 
 function TrainResults() {
+  const { toast } = useToast();
   return (
     <Table>
       <TableHeader>
@@ -164,7 +176,14 @@ function TrainResults() {
             </TableCell>
             <TableCell>{train.duration}</TableCell>
             <TableCell className="text-right font-semibold">${train.price.toFixed(2)}</TableCell>
-            <TableCell className="text-right"><Button size="sm">Book</Button></TableCell>
+            <TableCell className="text-right">
+              <Button size="sm" onClick={() => {
+                toast({
+                  title: "Booking Train",
+                  description: `Booking train with ${train.operator}.`,
+                });
+              }}>Book</Button>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -173,6 +192,7 @@ function TrainResults() {
 }
 
 function BusResults() {
+  const { toast } = useToast();
   return (
     <Table>
       <TableHeader>
@@ -193,7 +213,14 @@ function BusResults() {
             </TableCell>
             <TableCell>{bus.duration}</TableCell>
             <TableCell className="text-right font-semibold">${bus.price.toFixed(2)}</TableCell>
-            <TableCell className="text-right"><Button size="sm">Book</Button></TableCell>
+            <TableCell className="text-right">
+              <Button size="sm" onClick={() => {
+                toast({
+                  title: "Booking Bus",
+                  description: `Booking bus with ${bus.operator}.`,
+                });
+              }}>Book</Button>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>

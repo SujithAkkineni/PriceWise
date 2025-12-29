@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import {
   Card,
@@ -11,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { movies, type Movie } from '@/lib/data';
 import { StarRating } from '@/components/star-rating';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export default function MoviesPage() {
   return (
@@ -33,6 +36,7 @@ export default function MoviesPage() {
 }
 
 function MovieCard({ movie }: { movie: Movie }) {
+  const { toast } = useToast();
   const bestPrice = Math.min(...movie.prices.map((p) => p.price));
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
@@ -83,7 +87,15 @@ function MovieCard({ movie }: { movie: Movie }) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full bg-primary hover:bg-primary/90">
+        <Button
+          className="w-full bg-primary hover:bg-primary/90"
+          onClick={() => {
+            toast({
+              title: "Finding Best Deal!",
+              description: `Searching for the best deal for ${movie.title}.`,
+            });
+          }}
+        >
           Find Best Deal
         </Button>
       </CardFooter>

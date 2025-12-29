@@ -1,3 +1,5 @@
+
+'use client';
 import {
   Avatar,
   AvatarFallback,
@@ -14,8 +16,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ThemeToggle } from './theme-toggle';
+import { useToast } from '@/hooks/use-toast';
 
 export function UserNav() {
+  const { toast } = useToast();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -37,19 +41,19 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => toast({ title: "Navigating to Profile" })}>
             Profile
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => toast({ title: "Navigating to Settings" })}>
             Settings
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-         <DropdownMenuItem className="flex justify-between">
+         <DropdownMenuItem className="flex justify-between" onSelect={(e) => e.preventDefault()}>
           <span>Theme</span>
           <ThemeToggle />
         </DropdownMenuItem>
-        <DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => toast({ title: "Logging out..." })}>
           Log out
         </DropdownMenuItem>
       </DropdownMenuContent>

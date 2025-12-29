@@ -1,3 +1,5 @@
+
+'use client';
 import Image from 'next/image';
 import {
   Card,
@@ -12,6 +14,7 @@ import { StarRating } from '@/components/star-rating';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Calendar, MapPin } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function HotelsPage() {
   return (
@@ -51,6 +54,7 @@ export default function HotelsPage() {
 }
 
 function HotelCard({ hotel }: { hotel: Hotel }) {
+  const { toast } = useToast();
   const bestPrice = Math.min(...hotel.prices.map((p) => p.price));
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
@@ -90,7 +94,14 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button className="w-full bg-primary hover:bg-primary/90">View Deal</Button>
+        <Button 
+          className="w-full bg-primary hover:bg-primary/90" 
+          onClick={() => {
+            toast({
+              title: "Deal Selected!",
+              description: `You're viewing the deal for ${hotel.name}.`,
+            });
+          }}>View Deal</Button>
       </CardFooter>
     </Card>
   );
