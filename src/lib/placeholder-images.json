@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "movie-1",
+      "description": "Sci-fi movie poster",
+      "imageUrl": "https://images.unsplash.com/photo-1756729924227-06f63c7513e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzY2ktZmklMjBtb3ZpZXxlbnwwfHx8fDE3NjY4OTQ4NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sci-fi movie"
+    },
+    {
+      "id": "movie-2",
+      "description": "Action movie poster",
+      "imageUrl": "https://images.unsplash.com/photo-1534188278934-76700c2da08b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhY3Rpb24lMjBtb3ZpZXxlbnwwfHx8fDE3NjY5NDUxODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "action movie"
+    },
+    {
+      "id": "movie-3",
+      "description": "Comedy movie poster",
+      "imageUrl": "https://images.unsplash.com/photo-1766801075478-acfa9a6dcd7c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21lZHklMjBtb3ZpZXxlbnwwfHx8fDE3NjY5ODEzNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "comedy movie"
+    },
+    {
+      "id": "movie-4",
+      "description": "Drama movie poster",
+      "imageUrl": "https://images.unsplash.com/photo-1751823886813-0cfc86cb9478?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZHJhbWElMjBtb3ZpZXxlbnwwfHx8fDE3NjY5MTY1MzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drama movie"
+    },
+    {
+      "id": "hotel-1",
+      "description": "Luxury hotel exterior",
+      "imageUrl": "https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsdXh1cnklMjBob3RlbHxlbnwwfHx8fDE3NjY5MzU5MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury hotel"
+    },
+    {
+      "id": "hotel-2",
+      "description": "Boutique hotel room",
+      "imageUrl": "https://images.unsplash.com/photo-1631049552057-403cdb8f0658?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxob3RlbCUyMHJvb218ZW58MHx8fHwxNzY2OTMxODM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel room"
+    },
+    {
+      "id": "hotel-3",
+      "description": "Beach resort view",
+      "imageUrl": "https://images.unsplash.com/photo-1571497569639-7bd0fcd36c64?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxiZWFjaCUyMHJlc29ydHxlbnwwfHx8fDE3NjY5MTczMjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beach resort"
+    },
+    {
+      "id": "hotel-4",
+      "description": "City hotel skyline",
+      "imageUrl": "https://images.unsplash.com/photo-1614568112072-770f89361490?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwaG90ZWx8ZW58MHx8fHwxNzY2OTA4MTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city hotel"
+    },
+    {
+      "id": "travel-flight",
+      "description": "Airplane in the sky",
+      "imageUrl": "https://images.unsplash.com/photo-1499063078284-f78f7d89616a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhaXJwbGFuZSUyMHNreXxlbnwwfHx8fDE3NjY5MTIxNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "airplane sky"
+    },
+    {
+      "id": "travel-train",
+      "description": "Train on a scenic route",
+      "imageUrl": "https://images.unsplash.com/photo-1760419568821-0f05c6eb9522?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY2VuaWMlMjB0cmFpbnxlbnwwfHx8fDE3NjY5ODEzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scenic train"
+    },
+    {
+      "id": "travel-bus",
+      "description": "Bus on a highway",
+      "imageUrl": "https://images.unsplash.com/photo-1600278553756-63bb83d95c0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGlnaHdheSUyMGJ1c3xlbnwwfHx8fDE3NjY5ODEzNDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "highway bus"
+    },
+    {
+      "id": "service-car",
+      "description": "Modern car for rental",
+      "imageUrl": "https://images.unsplash.com/photo-1616932284498-52d1b727ae74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb2Rlcm4lMjBjYXJ8ZW58MHx8fHwxNzY2OTA0MTAyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern car"
+    },
+    {
+      "id": "service-insurance",
+      "description": "Family under an umbrella, symbolizing protection",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1576343370099-d803c0efa5ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYW1pbHklMjBwcm90ZWN0aW9ufGVufDB8fHx8MTc2Njk4MTM0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family protection"
+    }
+  ]
 }

@@ -1,0 +1,92 @@
+import Image from 'next/image';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { movies, type Movie } from '@/lib/data';
+import { StarRating } from '@/components/star-rating';
+import { Button } from '@/components/ui/button';
+
+export default function MoviesPage() {
+  return (
+    <div className="p-4 sm:p-6">
+      <header className="mb-6">
+        <h1 className="text-3xl font-bold font-headline tracking-tight">
+          Movie Deals
+        </h1>
+        <p className="text-muted-foreground">
+          Compare ticket prices from your favorite platforms.
+        </p>
+      </header>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {movies.map((movie) => (
+          <MovieCard key={movie.id} movie={movie} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MovieCard({ movie }: { movie: Movie }) {
+  const bestPrice = Math.min(...movie.prices.map((p) => p.price));
+  return (
+    <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
+      <div className="relative">
+        <Image
+          src={movie.imageUrl}
+          alt={`Poster for ${movie.title}`}
+          width={400}
+          height={600}
+          className="aspect-[2/3] w-full object-cover"
+          data-ai-hint={movie.imageHint}
+        />
+        <Badge
+          variant="secondary"
+          className="absolute right-2 top-2 bg-background/80"
+        >
+          {movie.genre}
+        </Badge>
+      </div>
+      <CardHeader>
+        <CardTitle className="font-headline tracking-normal">
+          {movie.title}
+        </CardTitle>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <StarRating rating={movie.rating} />
+          <span>({movie.reviews.toLocaleString()})</span>
+        </div>
+      </CardHeader>
+      <CardContent className="flex-grow">
+        <div className="space-y-2">
+          <h3 className="text-sm font-semibold">Prices:</h3>
+          <ul className="space-y-1 text-sm text-muted-foreground">
+            {movie.prices.map((p) => (
+              <li key={p.platform} className="flex justify-between">
+                <span>{p.platform}</span>
+                <span
+                  className={
+                    p.price === bestPrice
+                      ? 'font-bold text-accent-foreground'
+                      : 'text-foreground'
+                  }
+                >
+                  ${p.price.toFixed(2)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </CardContent>
+      <CardFooter>
+        <Button className="w-full bg-primary hover:bg-primary/90">
+          Find Best Deal
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
