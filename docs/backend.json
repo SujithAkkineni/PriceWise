@@ -1,0 +1,685 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the PriceWise application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "The date and time the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "firstName",
+        "lastName",
+        "registrationDate"
+      ]
+    },
+    "Movie": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Movie",
+      "type": "object",
+      "description": "Represents a movie available for price comparison.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the movie entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the movie."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the movie."
+        },
+        "genre": {
+          "type": "string",
+          "description": "The genre of the movie."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "The release date of the movie.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "genre",
+        "releaseDate"
+      ]
+    },
+    "MoviePrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MoviePrice",
+      "type": "object",
+      "description": "Represents the price of a movie on a specific platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the movie price entity."
+        },
+        "movieId": {
+          "type": "string",
+          "description": "Reference to Movie. (Relationship: Movie 1:N MoviePrice)"
+        },
+        "platformId": {
+          "type": "string",
+          "description": "Reference to Platform. (Relationship: Platform 1:N MoviePrice)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the movie on the platform."
+        },
+        "availability": {
+          "type": "boolean",
+          "description": "Indicates if the movie is currently available on the platform."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The date and time the price was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "movieId",
+        "platformId",
+        "price",
+        "availability",
+        "lastUpdated"
+      ]
+    },
+    "Hotel": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Hotel",
+      "type": "object",
+      "description": "Represents a hotel available for price comparison.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the hotel entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the hotel."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the hotel."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location of the hotel."
+        },
+        "starRating": {
+          "type": "number",
+          "description": "The star rating of the hotel."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "location",
+        "starRating"
+      ]
+    },
+    "HotelPrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HotelPrice",
+      "type": "object",
+      "description": "Represents the price of a hotel on a specific platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the hotel price entity."
+        },
+        "hotelId": {
+          "type": "string",
+          "description": "Reference to Hotel. (Relationship: Hotel 1:N HotelPrice)"
+        },
+        "platformId": {
+          "type": "string",
+          "description": "Reference to Platform. (Relationship: Platform 1:N HotelPrice)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the hotel on the platform."
+        },
+        "availability": {
+          "type": "boolean",
+          "description": "Indicates if the hotel is currently available on the platform."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The date and time the price was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "hotelId",
+        "platformId",
+        "price",
+        "availability",
+        "lastUpdated"
+      ]
+    },
+    "Travel": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Travel",
+      "type": "object",
+      "description": "Represents a travel option (flight, train, bus) available for price comparison.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the travel entity."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of travel (flight, train, bus)."
+        },
+        "origin": {
+          "type": "string",
+          "description": "The origin location of the travel."
+        },
+        "destination": {
+          "type": "string",
+          "description": "The destination location of the travel."
+        },
+        "departureTime": {
+          "type": "string",
+          "description": "The departure time of the travel.",
+          "format": "date-time"
+        },
+        "arrivalTime": {
+          "type": "string",
+          "description": "The arrival time of the travel.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "origin",
+        "destination",
+        "departureTime",
+        "arrivalTime"
+      ]
+    },
+    "TravelPrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TravelPrice",
+      "type": "object",
+      "description": "Represents the price of a travel option on a specific platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the travel price entity."
+        },
+        "travelId": {
+          "type": "string",
+          "description": "Reference to Travel. (Relationship: Travel 1:N TravelPrice)"
+        },
+        "platformId": {
+          "type": "string",
+          "description": "Reference to Platform. (Relationship: Platform 1:N TravelPrice)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the travel on the platform."
+        },
+        "availability": {
+          "type": "boolean",
+          "description": "Indicates if the travel option is currently available on the platform."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The date and time the price was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "travelId",
+        "platformId",
+        "price",
+        "availability",
+        "lastUpdated"
+      ]
+    },
+    "Service": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Service",
+      "type": "object",
+      "description": "Represents a service available for price comparison.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the service."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the service."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the service."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category"
+      ]
+    },
+    "ServicePrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ServicePrice",
+      "type": "object",
+      "description": "Represents the price of a service on a specific platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the service price entity."
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Reference to Service. (Relationship: Service 1:N ServicePrice)"
+        },
+        "platformId": {
+          "type": "string",
+          "description": "Reference to Platform. (Relationship: Platform 1:N ServicePrice)"
+        },
+        "price": {
+          "type": "number",
+          "description": "The price of the service on the platform."
+        },
+        "lastUpdated": {
+          "type": "string",
+          "description": "The date and time the price was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "serviceId",
+        "platformId",
+        "price",
+        "lastUpdated"
+      ]
+    },
+    "Platform": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Platform",
+      "type": "object",
+      "description": "Represents a platform (e.g., BookMyShow) from which prices are aggregated.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the platform entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the platform."
+        },
+        "website": {
+          "type": "string",
+          "description": "The website URL of the platform.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "website"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a user review for a movie, hotel, or service.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the review entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Review)"
+        },
+        "movieId": {
+          "type": "string",
+          "description": "Reference to Movie. (Relationship: Movie 1:N Review)"
+        },
+        "hotelId": {
+          "type": "string",
+          "description": "Reference to Hotel. (Relationship: Hotel 1:N Review)"
+        },
+        "serviceId": {
+          "type": "string",
+          "description": "Reference to Service. (Relationship: Service 1:N Review)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The rating given by the user (e.g., 1-5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The user's comment or feedback."
+        },
+        "reviewDate": {
+          "type": "string",
+          "description": "The date and time the review was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "rating",
+        "comment",
+        "reviewDate"
+      ]
+    },
+    "UserPreference": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserPreference",
+      "type": "object",
+      "description": "Represents user's deal preferences for AI recommendations.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user preference entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserPreference)"
+        },
+        "preferredMovieGenre": {
+          "type": "string",
+          "description": "User's preferred movie genre."
+        },
+        "preferredTravelDestination": {
+          "type": "string",
+          "description": "User's preferred travel destination."
+        },
+        "preferredHotelStarRating": {
+          "type": "number",
+          "description": "User's preferred hotel star rating."
+        },
+        "preferredServiceCategory": {
+          "type": "string",
+          "description": "User's preferred service category."
+        }
+      },
+      "required": [
+        "id",
+        "userId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Accessible only to the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user.  Must match request.auth.uid for write operations."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/movies/{movieId}",
+        "definition": {
+          "entityName": "Movie",
+          "schema": {
+            "$ref": "#/backend/entities/Movie"
+          },
+          "description": "Stores movie information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "movieId",
+              "description": "The unique identifier of the movie."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/movies/{movieId}/moviePrices/{moviePriceId}",
+        "definition": {
+          "entityName": "MoviePrice",
+          "schema": {
+            "$ref": "#/backend/entities/MoviePrice"
+          },
+          "description": "Stores movie price information for each movie. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "movieId",
+              "description": "The unique identifier of the movie."
+            },
+            {
+              "name": "moviePriceId",
+              "description": "The unique identifier of the movie price entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/hotels/{hotelId}",
+        "definition": {
+          "entityName": "Hotel",
+          "schema": {
+            "$ref": "#/backend/entities/Hotel"
+          },
+          "description": "Stores hotel information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "hotelId",
+              "description": "The unique identifier of the hotel."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/hotels/{hotelId}/hotelPrices/{hotelPriceId}",
+        "definition": {
+          "entityName": "HotelPrice",
+          "schema": {
+            "$ref": "#/backend/entities/HotelPrice"
+          },
+          "description": "Stores hotel price information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "hotelId",
+              "description": "The unique identifier of the hotel."
+            },
+            {
+              "name": "hotelPriceId",
+              "description": "The unique identifier of the hotel price entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/travels/{travelId}",
+        "definition": {
+          "entityName": "Travel",
+          "schema": {
+            "$ref": "#/backend/entities/Travel"
+          },
+          "description": "Stores travel information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "travelId",
+              "description": "The unique identifier of the travel option."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/travels/{travelId}/travelPrices/{travelPriceId}",
+        "definition": {
+          "entityName": "TravelPrice",
+          "schema": {
+            "$ref": "#/backend/entities/TravelPrice"
+          },
+          "description": "Stores travel price information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "travelId",
+              "description": "The unique identifier of the travel option."
+            },
+            {
+              "name": "travelPriceId",
+              "description": "The unique identifier of the travel price entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}",
+        "definition": {
+          "entityName": "Service",
+          "schema": {
+            "$ref": "#/backend/entities/Service"
+          },
+          "description": "Stores service information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "The unique identifier of the service."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/services/{serviceId}/servicePrices/{servicePriceId}",
+        "definition": {
+          "entityName": "ServicePrice",
+          "schema": {
+            "$ref": "#/backend/entities/ServicePrice"
+          },
+          "description": "Stores service price information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "serviceId",
+              "description": "The unique identifier of the service."
+            },
+            {
+              "name": "servicePriceId",
+              "description": "The unique identifier of the service price entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/platforms/{platformId}",
+        "definition": {
+          "entityName": "Platform",
+          "schema": {
+            "$ref": "#/backend/entities/Platform"
+          },
+          "description": "Stores platform information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "platformId",
+              "description": "The unique identifier of the platform."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "Stores user reviews. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who created the review. Must match request.auth.uid for write operations."
+            },
+            {
+              "name": "reviewId",
+              "description": "The unique identifier of the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/preferences/{preferenceId}",
+        "definition": {
+          "entityName": "UserPreference",
+          "schema": {
+            "$ref": "#/backend/entities/UserPreference"
+          },
+          "description": "Stores user preferences. Accessible only to the authenticated user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user. Must match request.auth.uid for write operations."
+            },
+            {
+              "name": "preferenceId",
+              "description": "The unique identifier of the user preference."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the PriceWise application's core features: movie, travel, hotel, and service price comparison across multiple platforms. It prioritizes authorization independence, clarity, and scalability. User-specific data is stored under the `/users/{userId}` path, ensuring private data remains accessible only to the authenticated user. Public entities like `Movie`, `Hotel`, `Travel`, `Service`, and `Platform` are stored in root-level collections for easy access and querying.\n\nTo achieve **Authorization Independence**, key authorization attributes are denormalized. Specifically:\n\n*   Reviews:  Reviews are stored in a subcollection under the relevant entity (e.g., `/movies/{movieId}/reviews/{reviewId}`). The `userId` of the user who created the review is stored within the review document itself. This allows security rules to validate the `request.auth.uid` against the `userId` field in the document without requiring a `get()` call to the `users` collection.\n\nThis structure supports the required **QAPs (Rules are not Filters)** by:\n\n*   Segregation: Public data (movies, hotels, platforms) resides in root collections, allowing listing without complex authorization checks.\n*   Path-Based Ownership: User-specific data (user preferences, reviews) are nested under the `/users/{userId}` path, enabling secure listing based on the authenticated user's ID."
+  }
+}
