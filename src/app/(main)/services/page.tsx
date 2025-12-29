@@ -9,11 +9,34 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { services, type Service } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+
+// TODO: Replace with your actual data types.
+// This is a placeholder.
+type Service = {
+  id: string;
+  name: string;
+  category: string;
+  imageUrl: string;
+  imageHint: string;
+  prices: { provider: string; price: number; unit: string }[];
+};
 
 export default function ServicesPage() {
+  const { firestore } = useFirebase();
+  const servicesCollection = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'services') : null),
+    [firestore]
+  );
+  const { data: services, isLoading } =
+    useCollection<Service>(servicesCollection);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
   return (
     <div className="p-4 sm:p-6">
       <header className="mb-6">
@@ -25,7 +48,7 @@ export default function ServicesPage() {
         </p>
       </header>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
+        {services?.map((service) => (
           <ServiceCard key={service.id} service={service} />
         ))}
       </div>
@@ -35,7 +58,9 @@ export default function ServicesPage() {
 
 function ServiceCard({ service }: { service: Service }) {
   const { toast } = useToast();
-  const bestPrice = Math.min(...service.prices.map((p) => p.price));
+  const bestPrice = service.prices
+    ? Math.min(...service.prices.map((p) => p.price))
+    : 0;
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
@@ -65,10 +90,12 @@ function ServiceCard({ service }: { service: Service }) {
           <h3 className="text-sm font-semibold">Prices starting from:</h3>
           <p className="text-3xl font-bold text-accent-foreground">
             ${bestPrice.toFixed(2)}
-            <span className="text-sm font-normal text-muted-foreground">/{service.prices[0].unit}</span>
+            <span className="text-sm font-normal text-muted-foreground">
+              /{service.prices?.[0]?.unit}
+            </span>
           </p>
           <ul className="space-y-1 pt-2 text-sm text-muted-foreground">
-            {service.prices.map((p) => (
+            {service.prices?.map((p) => (
               <li key={p.provider} className="flex justify-between">
                 <span>{p.provider}</span>
                 <span
@@ -86,15 +113,17 @@ function ServiceCard({ service }: { service: Service }) {
         </div>
       </CardContent>
       <CardFooter>
-        <Button 
+        <Button
           className="w-full bg-primary hover:bg-primary/90"
           onClick={() => {
             toast({
-              title: "Getting Quote",
+              title: 'Getting Quote',
               description: `Requesting a quote for ${service.name}.`,
             });
           }}
-        >Get a Quote</Button>
+        >
+          Get a Quote
+        </Button>
       </CardFooter>
     </Card>
   );

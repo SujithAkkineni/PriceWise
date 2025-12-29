@@ -19,17 +19,29 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  flights,
-  trains,
-  buses,
+  flights as staticFlights,
+  trains as staticTrains,
+  buses as staticBuses,
   travelImages,
-  type Flight,
-  type Train,
-  type Bus,
 } from '@/lib/data';
 import { Plane, TrainFront, Bus as BusIcon, ArrowRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
+import { collection, query, where } from 'firebase/firestore';
+
+// TODO: Replace with your actual data types.
+// This is a placeholder.
+type Travel = {
+  id: string;
+  type: string;
+  from: string;
+  to: string;
+  duration: string;
+  price: number;
+  operator?: string; // For trains and buses
+  airline?: string; // For flights
+};
 
 export default function TravelPage() {
   return (
@@ -44,9 +56,18 @@ export default function TravelPage() {
       </header>
       <Tabs defaultValue="flights" className="w-full">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="flights"><Plane className="mr-2 h-4 w-4"/>Flights</TabsTrigger>
-          <TabsTrigger value="trains"><TrainFront className="mr-2 h-4 w-4"/>Trains</TabsTrigger>
-          <TabsTrigger value="buses"><BusIcon className="mr-2 h-4 w-4"/>Buses</TabsTrigger>
+          <TabsTrigger value="flights">
+            <Plane className="mr-2 h-4 w-4" />
+            Flights
+          </TabsTrigger>
+          <TabsTrigger value="trains">
+            <TrainFront className="mr-2 h-4 w-4" />
+            Trains
+          </TabsTrigger>
+          <TabsTrigger value="buses">
+            <BusIcon className="mr-2 h-4 w-4" />
+            Buses
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="flights">
           <TravelSearch
@@ -96,7 +117,13 @@ function TravelSearch({
   return (
     <Card>
       <div className="relative h-48 w-full overflow-hidden rounded-t-lg">
-        <Image src={heroImage} alt={`${type} travel`} fill className="object-cover" data-ai-hint={heroHint} />
+        <Image
+          src={heroImage}
+          alt={`${type} travel`}
+          fill
+          className="object-cover"
+          data-ai-hint={heroHint}
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
       </div>
       <CardContent className="p-4 sm:p-6">
@@ -119,6 +146,20 @@ function TravelSearch({
 
 function FlightResults() {
   const { toast } = useToast();
+  const { firestore } = useFirebase();
+  const travelCollection = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'travels'), where('type', '==', 'flight'))
+        : null,
+    [firestore]
+  );
+  const { data: flights, isLoading } = useCollection<Travel>(travelCollection);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <Table>
       <TableHeader>
@@ -131,21 +172,30 @@ function FlightResults() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {flights.map((flight: Flight) => (
+        {flights?.map((flight: Travel) => (
           <TableRow key={flight.id}>
             <TableCell className="font-medium">{flight.airline}</TableCell>
             <TableCell className="flex items-center gap-2">
-              {flight.from} <ArrowRight className="h-4 w-4 text-muted-foreground" /> {flight.to}
+              {flight.from}{' '}
+              <ArrowRight className="h-4 w-4 text-muted-foreground" />{' '}
+              {flight.to}
             </TableCell>
             <TableCell>{flight.duration}</TableCell>
-            <TableCell className="text-right font-semibold">${flight.price.toFixed(2)}</TableCell>
+            <TableCell className="text-right font-semibold">
+              ${flight.price.toFixed(2)}
+            </TableCell>
             <TableCell className="text-right">
-              <Button size="sm" onClick={() => {
-                toast({
-                  title: "Booking Flight",
-                  description: `Booking flight with ${flight.airline}.`,
-                });
-              }}>Book</Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  toast({
+                    title: 'Booking Flight',
+                    description: `Booking flight with ${flight.airline}.`,
+                  });
+                }}
+              >
+                Book
+              </Button>
             </TableCell>
           </TableRow>
         ))}
@@ -156,6 +206,19 @@ function FlightResults() {
 
 function TrainResults() {
   const { toast } = useToast();
+  const { firestore } = useFirebase();
+  const travelCollection = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'travels'), where('type', '==', 'train'))
+        : null,
+    [firestore]
+  );
+  const { data: trains, isLoading } = useCollection<Travel>(travelCollection);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
   return (
     <Table>
       <TableHeader>
@@ -168,21 +231,29 @@ function TrainResults() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {trains.map((train: Train) => (
+        {trains?.map((train: Travel) => (
           <TableRow key={train.id}>
             <TableCell className="font-medium">{train.operator}</TableCell>
             <TableCell className="flex items-center gap-2">
-              {train.from} <ArrowRight className="h-4 w-4 text-muted-foreground" /> {train.to}
+              {train.from}{' '}
+              <ArrowRight className="h-4 w-4 text-muted-foreground" /> {train.to}
             </TableCell>
             <TableCell>{train.duration}</TableCell>
-            <TableCell className="text-right font-semibold">${train.price.toFixed(2)}</TableCell>
+            <TableCell className="text-right font-semibold">
+              ${train.price.toFixed(2)}
+            </TableCell>
             <TableCell className="text-right">
-              <Button size="sm" onClick={() => {
-                toast({
-                  title: "Booking Train",
-                  description: `Booking train with ${train.operator}.`,
-                });
-              }}>Book</Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  toast({
+                    title: 'Booking Train',
+                    description: `Booking train with ${train.operator}.`,
+                  });
+                }}
+              >
+                Book
+              </Button>
             </TableCell>
           </TableRow>
         ))}
@@ -193,6 +264,19 @@ function TrainResults() {
 
 function BusResults() {
   const { toast } = useToast();
+  const { firestore } = useFirebase();
+  const travelCollection = useMemoFirebase(
+    () =>
+      firestore
+        ? query(collection(firestore, 'travels'), where('type', '==', 'bus'))
+        : null,
+    [firestore]
+  );
+  const { data: buses, isLoading } = useCollection<Travel>(travelCollection);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
   return (
     <Table>
       <TableHeader>
@@ -205,21 +289,29 @@ function BusResults() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {buses.map((bus: Bus) => (
+        {buses?.map((bus: Travel) => (
           <TableRow key={bus.id}>
             <TableCell className="font-medium">{bus.operator}</TableCell>
             <TableCell className="flex items-center gap-2">
-              {bus.from} <ArrowRight className="h-4 w-4 text-muted-foreground" /> {bus.to}
+              {bus.from} <ArrowRight className="h-4 w-4 text-muted-foreground" />{' '}
+              {bus.to}
             </TableCell>
             <TableCell>{bus.duration}</TableCell>
-            <TableCell className="text-right font-semibold">${bus.price.toFixed(2)}</TableCell>
+            <TableCell className="text-right font-semibold">
+              ${bus.price.toFixed(2)}
+            </TableCell>
             <TableCell className="text-right">
-              <Button size="sm" onClick={() => {
-                toast({
-                  title: "Booking Bus",
-                  description: `Booking bus with ${bus.operator}.`,
-                });
-              }}>Book</Button>
+              <Button
+                size="sm"
+                onClick={() => {
+                  toast({
+                    title: 'Booking Bus',
+                    description: `Booking bus with ${bus.operator}.`,
+                  });
+                }}
+              >
+                Book
+              </Button>
             </TableCell>
           </TableRow>
         ))}

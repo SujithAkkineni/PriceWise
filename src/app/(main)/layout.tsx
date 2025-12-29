@@ -1,3 +1,4 @@
+'use client';
 import * as React from 'react';
 import {
   Sidebar,
@@ -11,6 +12,27 @@ import { Nav } from '@/components/nav';
 import { UserNav } from '@/components/user-nav';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { useUser } from '@/firebase/provider';
+
+function AuthArea() {
+  const { user, isUserLoading } = useUser();
+
+  if (isUserLoading) {
+    return null;
+  }
+
+  if (user) {
+    return <UserNav />;
+  }
+
+  return (
+    <Button asChild>
+      <Link href="/login">Sign In</Link>
+    </Button>
+  );
+}
 
 export default function MainLayout({
   children,
@@ -41,7 +63,7 @@ export default function MainLayout({
               className="w-full rounded-lg bg-background pl-8 md:w-[200px] lg:w-[320px]"
             />
           </div>
-          <UserNav />
+          <AuthArea />
         </header>
         <main className="flex-1 overflow-y-auto">{children}</main>
       </SidebarInset>

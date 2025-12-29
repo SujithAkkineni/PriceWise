@@ -9,14 +9,39 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { hotels, type Hotel } from '@/lib/data';
 import { StarRating } from '@/components/star-rating';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Calendar, MapPin } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useCollection, useFirebase, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+
+// TODO: Replace with your actual data types.
+// This is a placeholder.
+type Hotel = {
+  id: string;
+  name: string;
+  location: string;
+  rating: number;
+  reviews: number;
+  imageUrl: string;
+  imageHint: string;
+  prices: { platform: string; price: number }[];
+};
 
 export default function HotelsPage() {
+  const { firestore } = useFirebase();
+  const hotelsCollection = useMemoFirebase(
+    () => (firestore ? collection(firestore, 'hotels') : null),
+    [firestore]
+  );
+  const { data: hotels, isLoading } = useCollection<Hotel>(hotelsCollection);
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="p-4 sm:p-6">
       <header className="mb-6">
@@ -34,18 +59,32 @@ export default function HotelsPage() {
             <Input placeholder="Where are you going?" className="pl-10" />
           </div>
           <div className="relative">
-             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Check-in" type="text" onFocus={(e) => e.target.type = 'date'} onBlur={(e) => e.target.type = 'text'} className="pl-10" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Check-in"
+              type="text"
+              onFocus={(e) => (e.target.type = 'date')}
+              onBlur={(e) => (e.target.type = 'text')}
+              className="pl-10"
+            />
           </div>
           <div className="relative">
-             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Check-out" type="text" onFocus={(e) => e.target.type = 'date'} onBlur={(e) => e.target.type = 'text'} className="pl-10" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Check-out"
+              type="text"
+              onFocus={(e) => (e.target.type = 'date')}
+              onBlur={(e) => (e.target.type = 'text')}
+              className="pl-10"
+            />
           </div>
-          <Button type="submit" className="w-full">Search</Button>
+          <Button type="submit" className="w-full">
+            Search
+          </Button>
         </form>
       </div>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {hotels.map((hotel) => (
+        {hotels?.map((hotel) => (
           <HotelCard key={hotel.id} hotel={hotel} />
         ))}
       </div>
@@ -55,7 +94,9 @@ export default function HotelsPage() {
 
 function HotelCard({ hotel }: { hotel: Hotel }) {
   const { toast } = useToast();
-  const bestPrice = Math.min(...hotel.prices.map((p) => p.price));
+  const bestPrice = hotel.prices
+    ? Math.min(...hotel.prices.map((p) => p.price))
+    : 0;
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg">
       <div className="relative">
@@ -69,7 +110,9 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
         />
       </div>
       <CardHeader>
-        <CardTitle className="font-headline tracking-normal">{hotel.name}</CardTitle>
+        <CardTitle className="font-headline tracking-normal">
+          {hotel.name}
+        </CardTitle>
         <CardDescription>{hotel.location}</CardDescription>
         <div className="flex items-center gap-2 pt-1 text-sm text-muted-foreground">
           <StarRating rating={hotel.rating} />
@@ -81,27 +124,34 @@ function HotelCard({ hotel }: { hotel: Hotel }) {
           <h3 className="text-sm font-semibold">Prices from:</h3>
           <p className="text-3xl font-bold text-accent-foreground">
             ${bestPrice.toFixed(2)}
-            <span className="text-sm font-normal text-muted-foreground">/night</span>
+            <span className="text-sm font-normal text-muted-foreground">
+              /night
+            </span>
           </p>
           <ul className="space-y-1 text-sm text-muted-foreground">
-            {hotel.prices.map((p) => (
+            {hotel.prices?.map((p) => (
               <li key={p.platform} className="flex justify-between">
                 <span>{p.platform}</span>
-                <span className="font-medium text-foreground">${p.price.toFixed(2)}</span>
+                <span className="font-medium text-foreground">
+                  ${p.price.toFixed(2)}
+                </span>
               </li>
             ))}
           </ul>
         </div>
       </CardContent>
       <CardFooter>
-        <Button 
-          className="w-full bg-primary hover:bg-primary/90" 
+        <Button
+          className="w-full bg-primary hover:bg-primary/90"
           onClick={() => {
             toast({
-              title: "Deal Selected!",
+              title: 'Deal Selected!',
               description: `You're viewing the deal for ${hotel.name}.`,
             });
-          }}>View Deal</Button>
+          }}
+        >
+          View Deal
+        </Button>
       </CardFooter>
     </Card>
   );
