@@ -62,9 +62,7 @@ export default function HotelsPage() {
             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Check-in"
-              type="text"
-              onFocus={(e) => (e.target.type = 'date')}
-              onBlur={(e) => (e.target.type = 'text')}
+              type="date"
               className="pl-10"
             />
           </div>
@@ -72,9 +70,7 @@ export default function HotelsPage() {
             <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Check-out"
-              type="text"
-              onFocus={(e) => (e.target.type = 'date')}
-              onBlur={(e) => (e.target.type = 'text')}
+              type="date"
               className="pl-10"
             />
           </div>

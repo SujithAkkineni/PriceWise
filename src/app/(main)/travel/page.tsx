@@ -19,9 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import {
-  flights as staticFlights,
-  trains as staticTrains,
-  buses as staticBuses,
   travelImages,
 } from '@/lib/data';
 import { Plane, TrainFront, Bus as BusIcon, ArrowRight } from 'lucide-react';
